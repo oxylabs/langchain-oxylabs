@@ -54,7 +54,7 @@ the classes for the product you have.
 ### Credentials
 
 Create a Web API instance in the
-[Oxylabs dashboard](https://dashboard.oxylabs.io/) and copy its API key. Keys
+[Oxylabs dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=langchain-oxylabs&groupid=877) and copy its API key. Keys
 from other Oxylabs products don't work with the Web API.
 
 ```bash
@@ -188,7 +188,7 @@ it finishes or `max_wait` runs out.
 ### Credentials
 
 Purchase the product in the
-[Oxylabs dashboard](https://dashboard.oxylabs.io/en/registration) to create your
+[Oxylabs dashboard](https://dashboard.oxylabs.io/en/registration?utm_source=github&utm_medium=referral&utm_content=langchain-oxylabs&groupid=877) to create your
 API user credentials, then set:
 
 To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
