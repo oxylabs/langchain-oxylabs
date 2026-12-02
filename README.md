@@ -185,9 +185,11 @@ it finishes or `max_wait` runs out.
 
 ### Credentials
 
-Sign up for a free trial or purchase the product in the
+Purchase the product in the
 [Oxylabs dashboard](https://dashboard.oxylabs.io/en/registration) to create your
 API user credentials, then set:
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
 ```bash
 export OXYLABS_USERNAME="your-oxylabs-username"
