@@ -18,6 +18,33 @@ agents live web search and page reading, and bulk-scrapes pages into LangChain
 [![Downloads](https://img.shields.io/pypi/dm/langchain-oxylabs?style=flat-square)](https://pypi.org/project/langchain-oxylabs/)
 [![License](https://img.shields.io/pypi/l/langchain-oxylabs?style=flat-square)](https://github.com/oxylabs/langchain-oxylabs/blob/main/LICENSE)
 
+- [What is langchain-oxylabs?](#what-is-langchain-oxylabs)
+- [Why use this](#why-use-this)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Which Oxylabs product](#which-oxylabs-product)
+- [Web API](#web-api)
+- [Web Scraper API](#web-scraper-api)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Troubleshooting](#troubleshooting)
+- [Development](#development)
+- [Links](#links)
+- [License](#license)
+- [Contacts](#contacts)
+
+## What is langchain-oxylabs?
+
+`langchain-oxylabs` is the LangChain web scraping integration for Oxylabs. It registers Oxylabs as a
+set of LangChain tools and document loaders, so an agent can search the live web, read a page and
+return clean text — and so a retrieval pipeline can pull real pages into `Document` objects without
+a scraper of its own.
+
+Two things make that different from pointing an agent at `requests`. The pages come back already
+unblocked and rendered, so a target that fights automation does not end the run; and the output is
+shaped for a model to read, as formatted text, or for your code to consume, as JSON.
+
 ## Why use this
 
 A language model's knowledge is fixed at training time and it cannot browse the
@@ -182,6 +209,8 @@ code.
 A scrape that takes longer than the API's synchronous limit (often with
 `run_js`) is queued automatically and checked every `poll_interval` seconds until
 it finishes or `max_wait` runs out.
+
+> **About this section:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. It is kept for customers who already use Web Scraper API. If you are new to Oxylabs, use the [Web API](#web-api) wrapper above instead.
 
 ## Web Scraper API
 
@@ -402,6 +431,51 @@ instead.
 **Slow calls** — scraping is inherently slower than a normal HTTP request; single
 calls can take tens of seconds. `request_timeout` (default 165s) is configurable.
 
+## Practical use cases
+
+| Use case | What you use |
+| --- | --- |
+| An agent that answers from today's web | The search tool, called directly by the agent |
+| RAG over a list of URLs you control | The document loader, scraping each page into a `Document` |
+| Competitive or market monitoring | Scheduled scrapes of the same pages, parsed into structured fields |
+| Local-intent questions ("near me") | Geo-targeted search, with the location set per call by the agent |
+| Summarising a page a user pasted | A single scrape call, returning markdown for the model |
+| Grounding answers in sources | Search results with URLs and outlines, so the model can cite what it used |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=langchain-oxylabs&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+## FAQ
+
+### Do I need both Web API and Web Scraper API credentials?
+
+No. Pick the product you have and use the matching wrapper; the "Which Oxylabs product" section
+above shows which import goes with which. A Web API key is the right choice for a new project.
+
+### Does this work with LangGraph and agent frameworks built on LangChain?
+
+Yes — the tools are ordinary LangChain tools, so anything that accepts a LangChain tool list accepts
+these, LangGraph included.
+
+### Can the agent choose the country a search runs from?
+
+Yes. Geo-location can be set per call, so the agent can derive it from the user's question, or fixed
+as the default for every search through the wrapper.
+
+### What comes back — HTML or text?
+
+Whatever you ask for. The tools return formatted text for a model to read or JSON for your own code,
+and the document loader returns markdown inside LangChain `Document` objects.
+
+### Is it maintained alongside the API?
+
+Yes, this is the official integration. Release notes are linked under [Links](#links).
+
 ## Development
 
 ```bash
@@ -414,7 +488,7 @@ make integration_tests  # live API calls, requires credentials for both products
 
 ## Links
 
-- [Oxylabs Web Scraper API documentation](https://developers.oxylabs.io/scraper-apis/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=langchain-oxylabs&groupid=877)
+- [Oxylabs Web Scraper API documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=langchain-oxylabs&groupid=877)
 - [Release notes](https://github.com/oxylabs/langchain-oxylabs/releases)
 - [LangChain tools concept guide](https://docs.langchain.com/oss/python/langchain/tools)
 - [LangChain agents guide](https://docs.langchain.com/oss/python/langchain/agents)
@@ -422,3 +496,7 @@ make integration_tests  # live API calls, requires credentials for both products
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=langchain-oxylabs&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
