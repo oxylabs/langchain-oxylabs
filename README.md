@@ -42,7 +42,8 @@ return clean text — and so a retrieval pipeline can pull real pages into `Docu
 a scraper of its own.
 
 Two things make that different from pointing an agent at `requests`. The pages come back already
-unblocked and rendered, so a target that fights automation does not end the run; and the output is
+rendered, with CAPTCHA handling, JavaScript rendering and browser parameter configuration included,
+so a complex page does not end the run; and the output is
 shaped for a model to read, as formatted text, or for your code to consume, as JSON.
 
 ## Why use this
@@ -103,7 +104,7 @@ tool = OxylabsWebSearch(
 | Class | Returns | Use it for |
 | :--- | :--- | :--- |
 | `OxylabsWebSearch` | JSON string: titles, URLs, snippets | Letting an agent search the live web. |
-| `OxylabsWebScrape` | Page as Markdown (or HTML), or JSON fields | Letting an agent read a URL, including JavaScript-heavy and bot-protected pages. |
+| `OxylabsWebScrape` | Page as Markdown (or HTML), or JSON fields | Letting an agent read a URL, including JavaScript-heavy and complex pages. |
 | `OxylabsWebLoader` | `Document` objects | Loading a list of URLs for RAG indexing. |
 | `OxylabsWebAPIWrapper` | Raw API responses | Calling the API from your own code, or configuring timeouts and retries. |
 
