@@ -1,7 +1,7 @@
 # langchain-oxylabs
 
 LangChain integration for the Oxylabs **Web API** and the Oxylabs
-[**Web Scraper API**](https://oxylabs.io/products/scraper-api?utm_source=github&utm_medium=referral&utm_content=langchain-oxylabs&groupid=877). Gives LangChain
+[**Web Scraper API**](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=langchain-oxylabs&groupid=877). Gives LangChain
 agents live web search and page reading, and bulk-scrapes pages into LangChain
 `Document` objects for retrieval-augmented generation.
 
